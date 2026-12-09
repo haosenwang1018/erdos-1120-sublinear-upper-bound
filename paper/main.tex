@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\HH}{\mathcal{H}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Area}{Area}
+
+\title[A sublinear upper bound for Erd\H{o}s Problem \#1120]{A Sublinear Upper Bound for Shortest Paths in Polynomial Lemniscate Sublevel Sets}
+
+\author{Haosen Wang}
+\address{Independent Researcher}
+\email{wanghaosen1018@gmail.com}
+\date{December 9, 2026}
+
+\subjclass[2020]{30C10, 30C85, 31A15}
+\keywords{Polynomial lemniscates, Erd\H{o}s Problem \#1120, Hayman Problem 4.22, harmonic measure, extremal length, Bernstein--Walsh inequality}
+
+\begin{document}
+
+\begin{abstract}
+Let $f(z)=\prod_{j=1}^{n}(z-a_j)$ be a monic polynomial of degree $n$ with all zeros in the closed unit disk $\overline{\D}$, and let $E_f=\{z\in\overline{\D}: |f(z)|\le 1\}$. Let $S(n)$ denote the supremum over all such polynomials of the shortest Euclidean length of a rectifiable path in $E_f$ joining $0$ to $\partial\D$. Answering a question of Erd\H{o}s (Hayman's Problem 4.22 / Erd\H{o}s Problem \#1120), Pendyala recently proved that $c\sqrt{\log n}\le S(n)\le \pi n$ for all sufficiently large $n$. We improve the upper bound from linear to sublinear: for every $n\ge 1$,
+\[
+S(n)\le 24\sqrt{n\log(n+2)},
+\]
+and asymptotically,
+\[
+\limsup_{n\to\infty}\frac{S(n)}{\sqrt{n\log n}}\le 1.
+\]
+The proof combines reciprocal sweeping, Beurling's extremal-length estimate for harmonic measure, a M\"obius-invariant logarithmic potential bound, the Bernstein--Walsh inequality applied to the derivative of the swept polynomial, and a Crofton tube-area bootstrap that forces a super-exponential collapse of the intrinsic inradius near the origin.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For an integer $n\ge 1$, let $\mathcal{P}_n$ be the class of monic polynomials
+\[
+f(z)=\prod_{j=1}^{n}(z-a_j), \qquad |a_j|\le 1 \quad (1\le j\le n),
+\]
+and consider the sublevel set
+\[
+E_f = \{z\in\C : |z|\le 1,\; |f(z)|\le 1\}.
+\]
+Since $|f(0)|=\prod_{j=1}^{n}|a_j|\le 1$, the origin always lies in $E_f$. Clunie and Netanyahu showed that $E_f$ always contains a path joining $0$ to $\partial\D$, and Erd\H{o}s asked how large the shortest length of such a path can be as a function of $n$ (recorded as Problem 4.22 in Hayman's 1974 list \cite{Hayman1974}, see also \cite{HaymanLingham2019,ErdosProblems1120}). Formally, define
+\[
+S(n)=\sup_{f\in\mathcal{P}_n}\inf\{\ell(\gamma): \gamma\subset E_f,\; \gamma(0)=0,\; \gamma(1)\in\partial\D\},
+\]
+where the infimum runs over rectifiable paths $\gamma:[0,1]\to\overline{\D}$.
+
+In June 2026, V.~S.~Pendyala \cite{Pendyala2026} resolved Erd\H{o}s's qualitative prediction $S(n)\to\infty$ by proving
+\[
+c\sqrt{\log n}\le S(n)\le \pi n
+\]
+for an absolute constant $c>0$ and all sufficiently large $n$. His upper bound $\pi n$ passes to the reciprocally swept polynomial $g(z)=\prod_{j=1}^{n}(1-\overline{a_j}z)$, bounds the total one-dimensional Hausdorff measure of the zero level set $Z=\{z\in\overline{\D}: |g(z)|=1\}$ by $2\pi n$ via Crofton's formula, and extracts one of two edge-disjoint exits in $Z$. That argument treats $Z$ purely as an algebraic curve of degree $2n$ and does not exploit the harmonicity of $u(z)=\log|g(z)|$ inside the sublevel set $A_g=\{z\in\overline{\D}: |g(z)|\le 1\}$.
+
+In this note we exploit the interplay between the harmonic measure of $\partial\D$ inside a component $U$ of $\{u<0\}$ and the polynomial rigidity of $g'(z)$, improving the linear upper bound $\pi n$ to $(1+o(1))\sqrt{n\log n}$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge 1$,
+\[
+S(n)\le 24\sqrt{n\log(n+2)}.
+\]
+Moreover, as $n\to\infty$,
+\[
+\limsup_{n\to\infty}\frac{S(n)}{\sqrt{n\log n}}\le 1.
+\]
+\end{theorem}
+
+\section{Reciprocal Sweeping, Sublevel Components, and Tube Area}
+
+Fix $n\ge 1$ and $f(z)=\prod_{j=1}^{n}(z-a_j)\in\mathcal{P}_n$. Define the swept polynomial
+\[
+g(z)=\prod_{j=1}^{n}(1-\overline{a_j}z).
+\]
+For every $|z|\le 1$ and $|a_j|\le 1$, the identity
+\[
+|1-\overline{a_j}z|^2-|z-a_j|^2=(1-|z|^2)(1-|a_j|^2)\ge 0
+\]
+gives $|f(z)|\le |g(z)|$, whence
+\[
+A_g := \{z\in\overline{\D} : |g(z)|\le 1\}\subset E_f.
+\]
+If $g\equiv 1$, the radial segment $[0,1]$ lies in $A_g$ and has length $1$, so there is nothing to prove. Assume henceforth that $g\not\equiv 1$, and set
+\[
+M_1 := \max_{|z|\le 1}|g(z)-1| > 0, \qquad L := \inf\{\ell(\gamma): \gamma\subset A_g,\; \gamma(0)=0,\; \gamma(1)\in\partial\D\}.
+\]
+Clearly $\inf\{\ell(\gamma):\gamma\subset E_f,\; \gamma(0)=0,\; \gamma(1)\in\partial\D\}\le L$, and by \cite{Pendyala2026} we have $L\le \pi n<\infty$.
+
+Since $|a_j|\le 1$, the polynomial $g$ has no zeros in the open unit disk $\D$, and $g(0)=1$. Hence $h(z)=\log g(z)$ (with $h(0)=0$) is nonconstant and holomorphic on $\D$, and $u(z)=\operatorname{Re}h(z)=\log|g(z)|$ is nonconstant and harmonic on $\D$ with $u(0)=0$.
+
+Near $z=0$, we have the Taylor expansion
+\begin{equation}\label{eq:local-taylor}
+h(z) = c z^s + O(|z|^{s+1}), \qquad c\neq 0,
+\end{equation}
+where $s=\operatorname{ord}_0(g-1)$ satisfies $1\le s\le n$ because $g-1$ is a nonzero polynomial of degree at most $n$. Choose $\theta_0\in\R$ such that $\operatorname{Re}(c e^{is\theta_0})=-|c|$. For sufficiently small $\rho_0>0$, the open circular sector
+\[
+S_{\rho_0} = \left\{\rho e^{i\theta} : 0<\rho<\rho_0,\; |\theta-\theta_0|<\frac{\pi}{3s}\right\}
+\]
+is contained in $\{z\in\D : u(z)<0\}$. Let $U$ be the connected component of $\{z\in\D : u(z)<0\}$ containing $S_{\rho_0}$. Then:
+\begin{enumerate}
+\item $U\subset\D$ is open, connected, and $0\in\partial U$.
+\item $U$ is simply connected: if a Jordan curve $\Gamma\subset U$ bounded a domain $W\subset\D$, then $u<0$ on $\partial W$, so the maximum principle gives $u<0$ on $W$, whence $W\subset U$.
+\item $\overline{U}\subset A_g$, so every rectifiable curve in $\overline{U}$ from $0$ to $\partial\D$ has length at least $L$.
+\end{enumerate}
+
+For $z\in U$, define the intrinsic distance from $0$ in $U$ by
+\[
+\dist_U(0,z) := \inf\{\ell(\gamma) : \gamma\subset U\cup\{0\},\; \gamma(0)=0,\; \gamma(1)=z\},
+\]
+and for every $t\in(0,L]$, define the intrinsic ball and its inradius
+\[
+U_t := \{z\in U : \dist_U(0,z)<t\}, \qquad r(t) := \sup_{z\in U_t}\dist(z,\partial U).
+\]
+Notice that $r(t)$ is nondecreasing on $(0,L]$, satisfies $0<r(t)\le 1$, and has a linear lower bound near $0$.
+
+\begin{lemma}[Local sector lower bound]\label{lem:local-sector}
+There exists $\rho_0>0$ (depending on $g$) such that for all $t\in(0,\rho_0)$,
+\[
+r(t)\ge \frac{t}{2n}.
+\]
+\end{lemma}
+\begin{proof}
+For $t\in(0,\rho_0)$, the point $z_t=\frac{t}{2}e^{i\theta_0}$ lies in $S_{\rho_0}\subset U$. The radial segment $[0,z_t]$ lies in $S_{\rho_0}\cup\{0\}$, so $\dist_U(0,z_t)=t/2<t$ and $z_t\in U_t$. Moreover,
+\[
+\dist(z_t,\partial U)\ge \dist(z_t,\partial S_{\rho_0}) = \frac{t}{2}\sin\left(\frac{\pi}{3s}\right) \ge \frac{t}{2s} \ge \frac{t}{2n},
+\]
+using $\sin x\ge \frac{3}{\pi}x$ on $[0,\pi/3]$ and $1\le s\le n$.
+\end{proof}
+
+\begin{lemma}[Crofton tube-area bound]\label{lem:tube-area}
+For every $t\in(0,L]$,
+\[
+\Area(U_t) \le \min\bigl(\pi,\; 16\pi^2(n+1)\,r(t)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Since $U_t\subset\D$, $\Area(U_t)\le \pi$ is immediate. For the second bound, put $\delta=r(t)>0$ and $K=\partial U$. Because $U\subset\D$ is bounded and simply connected, $K=\partial U$ is a connected compact set (a continuum). Every point of $K$ lies either in $\partial\D$ or in $Z=\{z\in\overline{\D}: |g(z)|^2-1=0\}$.
+
+As in \cite[Section 8]{Pendyala2026}, $P(x,y)=|g(x+iy)|^2-1$ is a real polynomial of degree at most $2n$ that does not vanish identically on any affine line, so $\#(Z\cap L_{\theta,s})\le 2n$ for every line $L_{\theta,s}$. By the Cauchy--Crofton formula \cite[3.2.26]{Federer1969},
+\[
+\HH^1(Z)\le \frac{1}{2}\int_0^\pi\int_{-1}^{1} 2n\,ds\,d\theta = 2\pi n,
+\]
+and hence $\HH^1(K)\le \HH^1(Z)+\HH^1(\partial\D)\le 2\pi(n+1)=:\mathcal{L}$.
+
+Let $\{p_1,\dots,p_M\}\subset K$ be a maximal $\delta$-separated subset of $K$, so $|p_i-p_j|\ge \delta$ for $i\neq j$ and $K\subset\bigcup_{i=1}^{M}B(p_i,\delta)$. Every point $z\in U_t$ satisfies $\dist(z,K)\le \delta$, so $U_t\subset\bigcup_{i=1}^{M}B(p_i,2\delta)$ and $\Area(U_t)\le 4\pi M\delta^2$. If $M=1$, then $\Area(U_t)\le 4\pi\delta^2\le 4\pi\delta < 16\pi^2(n+1)\delta$. If $M\ge 2$, then because $K$ is connected, for each $i$ the set $K$ meets both $p_i$ and $\partial B(p_i,\delta/2)$. Since $z\mapsto |z-p_i|$ is $1$-Lipschitz, $\HH^1(K\cap B(p_i,\delta/2))\ge \delta/2$. As the open balls $B(p_i,\delta/2)$ are pairwise disjoint,
+\[
+\mathcal{L}\ge \HH^1(K)\ge \sum_{i=1}^{M}\HH^1\bigl(K\cap B(p_i,\delta/2)\bigr) \ge M\frac{\delta}{2},
+\]
+so $M\le 2\mathcal{L}/\delta$. Therefore $\Area(U_t)\le 4\pi (2\mathcal{L}/\delta)\delta^2 = 8\pi\mathcal{L}\delta = 16\pi^2(n+1)\delta$.
+\end{proof}
+
+\section{Harmonic Measure and M\"obius-Invariant Potential Bound}
+
+Let $E := \partial U\cap\partial\D$, and for $z\in U$ let $\omega(z,E;U)$ denote the harmonic measure of $E$ at $z$ in $U$.
+
+\begin{lemma}[M\"obius-invariant potential bound]\label{lem:mobius-potential}
+Let $z\in U$ and put $\omega=\omega(z,E;U)$. If $\omega\le 1/2$, then
+\[
+0 < -u(z) \le 4n M_1\,\omega\log\frac{6e}{\omega}.
+\]
+\end{lemma}
+\begin{proof}
+Each factor $1-\overline{a_j}w$ ($|a_j|\le 1$) is an outer function in the Hardy space $H^1(\D)$, so $u(w)=\sum_{j=1}^{n}\log|1-\overline{a_j}w|$ is the Poisson integral in $\D$ of its $L^1(\partial\D)$ boundary values. Consequently, $-u$ is a positive quasi-bounded harmonic function on $U$ vanishing continuously on $\partial U\cap\D$, and therefore
+\begin{equation}\label{eq:hm-rep}
+-u(z) = \int_E (-u(\zeta))\,d\omega(z,\zeta;U).
+\end{equation}
+
+We split into two cases according to the size of $M_1=\max_{|\zeta|\le 1}|g(\zeta)-1|$.
+
+\emph{Case 1: $M_1\le 1/2$.} For every $\zeta\in\partial\D$, $|g(\zeta)|\ge 1-M_1\ge 1/2$, so
+\[
+-u(\zeta)=-\log|g(\zeta)|\le -\log(1-M_1)\le 2M_1.
+\]
+Hence \eqref{eq:hm-rep} gives $-u(z)\le 2M_1\omega\le 4n M_1\omega\log(6e/\omega)$.
+
+\emph{Case 2: $M_1>1/2$.} Consider the disk automorphism $\varphi(w)=\frac{w+z}{1+\overline{z}w}$ mapping $0\mapsto z$. By domain monotonicity of harmonic measure, $\mu(\cdot):=\omega(z,\cdot;U)$ satisfies $\mu\le \omega(z,\cdot;\D)$. Pulling back by $\varphi$, the measure $\tilde{\mu}=\varphi^*\mu$ on $\partial\D$ has total mass $\tilde{\mu}(\partial\D)=\omega$ and is dominated by normalized Lebesgue measure: $d\tilde{\mu}(e^{i\theta})\le \frac{d\theta}{2\pi}$.
+
+For each $j\in\{1,\dots,n\}$, a direct algebraic calculation gives
+\[
+1-\overline{a_j}\varphi(w) = (1-\overline{a_j}z)\frac{1-\overline{b_j}w}{1+\overline{z}w}, \qquad b_j := \frac{a_j-z}{1-\overline{z}a_j}\in\overline{\D}.
+\]
+Taking $-\log|\cdot|$ and integrating against $\tilde{\mu}$ yields
+\begin{equation}\label{eq:mobius-split}
+\int_E (-\log|1-\overline{a_j}\zeta|)\,d\mu(\zeta)
+= \omega\,(-\log|1-\overline{a_j}z|)
++ \int_{\partial\D}(-\log|1-\overline{b_j}w|)\,d\tilde{\mu}(w)
++ \int_{\partial\D}\log|1+\overline{z}w|\,d\tilde{\mu}(w).
+\end{equation}
+The last integral is at most $\omega\log 2$. For the middle integral, write $b_j=\rho e^{i\phi}$ with $\rho\in[0,1]$ and $w=e^{i\theta}$ with $\theta\in[\phi-\pi,\phi+\pi]$. If $\rho\le 1/2$, then $|1-\overline{b_j}e^{i\theta}|\ge 1/2$, so $-\log|1-\overline{b_j}e^{i\theta}|\le \log 2<\log\frac{3\pi}{|\theta-\phi|}$. If $\rho>1/2$, then
+\[
+|1-\overline{b_j}e^{i\theta}| \ge 2\sqrt{\rho}\left|\sin\frac{\theta-\phi}{2}\right| \ge \frac{\sqrt{2}}{\pi}|\theta-\phi| > \frac{|\theta-\phi|}{3\pi},
+\]
+so again $-\log|1-\overline{b_j}e^{i\theta}|\le \log\frac{3\pi}{|\theta-\phi|}$. Since $t\mapsto \log\frac{3\pi}{|t|}$ is positive, even, and decreasing in $|t|$ on $[-\pi,\pi]$, and $0\le d\tilde{\mu}/(d\theta/2\pi)\le 1$ with total integral $\omega$, symmetric rearrangement (the bathtub principle) gives
+\[
+\int_{\partial\D}(-\log|1-\overline{b_j}w|)\,d\tilde{\mu}(w)
+\le \frac{1}{2\pi}\int_{-\pi\omega}^{\pi\omega}\log\frac{3\pi}{|t|}\,dt
+= \omega\log\frac{3e}{\omega}.
+\]
+Summing \eqref{eq:mobius-split} over $j=1,\dots,n$ and using \eqref{eq:hm-rep}, we obtain
+\[
+-u(z)\le \omega\,(-u(z)) + n\omega\left(\log\frac{3e}{\omega}+\log 2\right) = \omega\,(-u(z)) + n\omega\log\frac{6e}{\omega}.
+\]
+Since $\omega\le 1/2$, subtracting $\omega(-u(z))$ gives $-u(z)\le 2n\omega\log\frac{6e}{\omega}$. Finally, because $M_1>1/2$, we have $1<2M_1$ and thus $-u(z)\le 4n M_1\omega\log\frac{6e}{\omega}$.
+\end{proof}
+
+\section{The Master Inequality and Proof of Theorem~\ref{thm:main}}
+
+We now combine Beurling's extremal-length estimate with the Bernstein--Walsh inequality for $g'(z)$.
+
+\begin{proposition}[Master inequality]\label{prop:master}
+Let $0<a<b\le L$ be such that $r(a)<b-a$, and set
+\[
+\Lambda := \frac{(b-a-r(a))^2}{\Area(U_b)}.
+\]
+If $\pi\Lambda\ge 4$, then
+\begin{equation}\label{eq:master-sharp}
+\pi\Lambda - \log(\pi\Lambda+1) \le n\log\frac{16}{r(a)} + \log\left(\frac{96n}{\pi}\right),
+\end{equation}
+and in particular
+\begin{equation}\label{eq:master-simple}
+\frac{\pi\Lambda}{2} \le n\log\frac{16}{r(a)} + \log(40n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Pick $z_*\in U_a$ such that $r:=\dist(z_*,\partial U)\ge \frac{1}{2}r(a)$, and let $p_*\in\partial U$ satisfy $|z_*-p_*|=r$. Notice that $p_*\notin E=\partial U\cap\partial\D$: indeed, the open segment $(z_*,p_*)$ lies in $U$, so if $p_*\in\partial\D$ then $\dist_U(0,p_*)\le a+r < b\le L$, contradicting the definition of $L$. Thus the closed segment $\gamma_0=[z_*,p_*]$ joins $z_*$ to $\partial U\setminus E$.
+
+Let $\Gamma$ be the family of rectifiable curves in $U$ joining $\gamma_0$ to $E$. Every $\gamma\in\Gamma$ starts at a point of $\gamma_0$ (which has intrinsic distance at most $a+r$ from $0$) and ends on $E$ (which has intrinsic distance at least $L\ge b$ from $0$). Hence the initial segment of $\gamma$ up to its first exit from $U_b$ lies in $U_b$ and has Euclidean length at least $b-a-r\ge b-a-r(a)>0$. Defining the admissible metric $\rho(w)=(b-a-r(a))^{-1}\mathbf{1}_{U_b}(w)$, we obtain $\int_\gamma \rho\,ds\ge 1$ for all $\gamma\in\Gamma$, so the extremal length $\lambda(\Gamma)$ satisfies
+\[
+\lambda(\Gamma) \ge \frac{1}{\iint_{\C}\rho^2\,dx\,dy} = \frac{(b-a-r(a))^2}{\Area(U_b)} = \Lambda.
+\]
+By Beurling's extremal-distance estimate for simply connected domains \cite[Chapter IV, Theorem 5.2]{GarnettMarshall2005} (see also \cite[Theorem 4-6]{Ahlfors1973}),
+\[
+\omega_* := \omega(z_*,E;U) \le \frac{8}{\pi}e^{-\pi\lambda(\Gamma)} \le \frac{8}{\pi}e^{-\pi\Lambda}.
+\]
+Because $B(z_*,r)\subset U$ and $z\mapsto \omega(z,E;U)$ is positive harmonic on $B(z_*,r)$, Harnack's inequality on $B(z_*,r)$ yields
+\[
+\omega(z,E;U) \le \frac{1+1/2}{1-1/2}\omega_* = 3\omega_* \le \frac{24}{\pi}e^{-\pi\Lambda} \qquad \text{for all } z\in B(z_*,r/2).
+\]
+Since $\pi\Lambda\ge 4$, we have $\frac{24}{\pi}e^{-\pi\Lambda}\le \frac{24}{\pi}e^{-4} < \frac{1}{2}$. Because $x\mapsto x\log(6e/x)$ is increasing on $(0,1/2]$, Lemma~\ref{lem:mobius-potential} gives, for every $z\in B(z_*,r/2)$,
+\[
+0 < -u(z) \le 4n M_1\cdot \frac{24}{\pi}e^{-\pi\Lambda}\log\left(\frac{6e\pi}{24}e^{\pi\Lambda}\right)
+\le \frac{96n}{\pi} M_1\,(\pi\Lambda+1)e^{-\pi\Lambda} =: \varepsilon,
+\]
+where we used $\log(e\pi/4)<1$.
+
+For any $z\in B(z_*,r/4)$, the harmonic function $u+\varepsilon$ takes values in $[0,\varepsilon]$ on the disk $B(z,r/4)\subset B(z_*,r/2)$. By the Poisson gradient estimate on a disk of radius $r/4$,
+\[
+|\nabla u(z)| \le \frac{2\varepsilon}{r/4} = \frac{8\varepsilon}{r}.
+\]
+Since $|g(z)|\le 1$ on $U$ and $|\nabla u(z)|=|g'(z)/g(z)|$, it follows that
+\[
+|g'(z)| \le \frac{8\varepsilon}{r} \qquad \text{for all } z\in B(z_*,r/4).
+\]
+Now $g'$ is a polynomial of degree at most $n-1$. Setting $R=r/4\le 1/4$, for every $z\in\overline{\D}$ we have $|z-z_*|\le 2$, so $|(z-z_*)/R|\le 8/r$. Applying the maximum modulus principle to the polynomial $w^{n-1}g'(z_*+R/w)$ on $|w|\le 1$ (the Bernstein--Walsh inequality on a disk), we get
+\[
+\max_{|z|\le 1}|g'(z)| \le \left(\frac{8}{r}\right)^{n-1}\frac{8\varepsilon}{r} = \left(\frac{8}{r}\right)^n \varepsilon \le \left(\frac{16}{r(a)}\right)^n \varepsilon.
+\]
+On the other hand, since $g(0)=1$, for every $|z|\le 1$ we have $|g(z)-1|=\left|\int_0^z g'(\zeta)\,d\zeta\right|\le \max_{|\zeta|\le 1}|g'(\zeta)|$, whence $M_1\le \max_{|z|\le 1}|g'(z)|$. Canceling the strictly positive factor $M_1$ yields
+\[
+1 \le \left(\frac{16}{r(a)}\right)^n \frac{96n}{\pi}(\pi\Lambda+1)e^{-\pi\Lambda}.
+\]
+Taking logarithms gives \eqref{eq:master-sharp}. Finally, since $(1+y)e^{-y/2}\le 2e^{-1/2}<1.3$ for all $y\ge 0$ and $\frac{96}{\pi}\cdot 1.3 < 40$, we obtain $1\le \left(\frac{16}{r(a)}\right)^n 40n\,e^{-\pi\Lambda/2}$, which is \eqref{eq:master-simple}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We prove both parts by contradiction using a dyadic bootstrap on $r(t)$ toward the origin.
+
+\medskip
+\noindent\textbf{Part 1: Explicit bound $S(n)\le 24\sqrt{n\log(n+2)}$ for all $n\ge 1$.}
+Suppose for contradiction that $L \ge 24\sqrt{n\log(n+2)}$ for some $n\ge 1$. In particular, $L\ge 24\sqrt{\log 3}>25$.
+
+\emph{Step 0.} Apply Proposition~\ref{prop:master} with $a=L/2$ and $b=L$. Since $r(L/2)\le 1 < L/4$, we have $b-a-r(a)\ge L/4$. By Lemma~\ref{lem:tube-area}, $\Area(U_L)\le \pi$, so $\Lambda\ge L^2/(16\pi)$ and $\pi\Lambda\ge L^2/16 > 39 > 4$. Therefore \eqref{eq:master-simple} yields
+\[
+\frac{L^2}{32} \le n\log\frac{16}{r(L/2)} + \log(40n).
+\]
+Setting $A_0:=\log(1/r(L/2))$ and using $L^2\ge 576n\log(n+2)$, we obtain
+\[
+A_0 \ge 18\log(n+2) - \frac{\log(40n)}{n} - \log 16.
+\]
+Since $\frac{\log(40n)}{n}+\log 16 \le \log(640) < 6.47$ and $8\log(n+2)\ge 8\log 3 > 8.78$ for all $n\ge 1$, we have
+\[
+A_0 \ge 10\log(n+2).
+\]
+
+\emph{Step $k$ ($k\ge 0$).} Define $t_k := L/2^{k+1}$ and $A_k := \log(1/r(t_k))$. We prove by induction on $k\ge 0$ that
+\begin{equation}\label{eq:ind-hyp}
+A_k \ge 2^k \cdot 10\log(n+2).
+\end{equation}
+The base case $k=0$ was just established. Assume \eqref{eq:ind-hyp} holds for some $k\ge 0$. Set $a=t_{k+1}$ and $b=t_k$, so $b-a=L/2^{k+2}$. Since $r$ is nondecreasing,
+\[
+r(a)\le r(b) = e^{-A_k} \le (n+2)^{-10\cdot 2^k} \le 3^{-10\cdot 2^k} < \frac{L}{2^{k+3}} = \frac{b-a}{2},
+\]
+so $b-a-r(a)\ge (b-a)/2 = L/2^{k+3}$. By Lemma~\ref{lem:tube-area}, $\Area(U_{t_k})\le 16\pi^2(n+1)e^{-A_k}$, so
+\[
+\pi\Lambda \ge \frac{\pi(L/2^{k+3})^2}{16\pi^2(n+1)e^{-A_k}}
+= \frac{L^2}{1024\pi\cdot 4^k(n+1)}e^{A_k}
+\ge \frac{9n\log(n+2)}{16\pi\cdot 4^k(n+1)}e^{A_k}.
+\]
+Splitting $e^{A_k}=e^{A_k/2}\cdot e^{A_k/2}$ and using $n+1\le 2n$ together with $A_k/2\ge 5\cdot 2^k\log(n+2)$, we check that
+\[
+\frac{9\log(n+2)}{32\pi\cdot 4^k\cdot n}e^{A_k/2}
+\ge \frac{9\log(n+2)}{32\pi\cdot 4^k\cdot n}(n+2)^{5\cdot 2^k}
+\ge \frac{9\log 3}{32\pi}\cdot 3^4 > 7 > 1
+\]
+for every $n\ge 1$ and $k\ge 0$ (as $(n+2)^{5\cdot 2^k}/(4^k n)$ is increasing in both $n\ge 1$ and $k\ge 0$). In particular, $\pi\Lambda > e^{A_k/2} > 4$, so \eqref{eq:master-simple} applies and yields
+\[
+A_{k+1} = \log\frac{1}{r(t_{k+1})} \ge \frac{\pi\Lambda}{2n} - \frac{\log(40n)}{n} - \log 16 \ge \frac{7}{2}e^{A_k/2} - 6.47.
+\]
+Since $A_k\ge 10\log 3 > 10.9$, we have $\frac{7}{2}e^{A_k/2}-6.47 > 2A_k \ge 2^{k+1}\cdot 10\log(n+2)$, completing the induction.
+
+Thus $r(t_k)\le \exp(-2^k\cdot 10\log 3)$ for all $k\ge 0$. On the other hand, since $t_k=L/2^{k+1}\to 0$, Lemma~\ref{lem:local-sector} implies that for all sufficiently large $k$,
+\[
+\frac{L}{2n\cdot 2^{k+1}} \le r(t_k) \le \exp(-2^k\cdot 10\log 3),
+\]
+which is impossible as $k\to\infty$. This proves $S(n)\le 24\sqrt{n\log(n+2)}$ for all $n\ge 1$.
+
+\medskip
+\noindent\textbf{Part 2: Sharp asymptotic bound $\limsup_{n\to\infty} S(n)/\sqrt{n\log n}\le 1$.}
+Fix any $\varepsilon\in(0,1/4)$ and set $\theta:=\varepsilon/4$. Suppose $n$ is sufficiently large (depending on $\varepsilon$) and $L\ge (1+\varepsilon)\sqrt{n\log n}$.
+
+Apply Proposition~\ref{prop:master} with $a=\theta L$ and $b=L$. Since $r(a)\le 1$ and $(1-\theta)(1+\varepsilon)=1+\frac{3}{4}\varepsilon-\frac{1}{4}\varepsilon^2>1+\frac{1}{2}\varepsilon$, for $n$ sufficiently large we have
+\[
+\pi\Lambda \ge ((1-\theta)L-1)^2 \ge \left(1+\frac{\varepsilon}{2}\right)^2 n\log n \ge (1+\varepsilon)n\log n.
+\]
+Using \eqref{eq:master-sharp} and $\log(\pi\Lambda+1)+\log(96n/\pi)=O(\log n)=o(n\log n)$, we obtain for $n$ sufficiently large
+\[
+\log\frac{16}{r(\theta L)} \ge \left(1+\frac{\varepsilon}{2}\right)\log n, \qquad\text{hence}\qquad r(\theta L)\le 16\,n^{-1-\varepsilon/2}.
+\]
+Now set $t_0=\theta L$ and $t_k=\theta L/2^k$ for $k\ge 0$. Applying Proposition~\ref{prop:master} at $k=0$ with $a=t_1=\theta L/2$, $b=t_0=\theta L$, and $\Area(U_{t_0})\le 16\pi^2(n+1)r(t_0)$, we have $r(t_1)\le r(t_0)\ll \theta L/4$, so
+\[
+\pi\Lambda_0 \ge \frac{\pi(\theta L/4)^2}{16\pi^2(n+1)\cdot 16 n^{-1-\varepsilon/2}}
+\ge \frac{\theta^2 n\log n}{8192\pi\cdot n^{-\varepsilon/2}}
+= \frac{\theta^2}{8192\pi} n^{1+\varepsilon/2}\log n.
+\]
+By \eqref{eq:master-simple}, for $n$ sufficiently large (depending on $\varepsilon$),
+\[
+A_1 := \log\frac{1}{r(t_1)} \ge \frac{\pi\Lambda_0}{2n} - \log(640) \ge \frac{\theta^2}{16384\pi}n^{\varepsilon/2}\log n \ge 20\log(n+2).
+\]
+From $k=1$ onward, the exact same induction as in Part~1 yields $A_{k+1}\ge 2A_k$ for all $k\ge 1$, so $r(t_k)\le \exp(-2^{k-1}A_1)$, again contradicting Lemma~\ref{lem:local-sector} as $k\to\infty$. Since $\varepsilon\in(0,1/4)$ was arbitrary, $\limsup_{n\to\infty}S(n)/\sqrt{n\log n}\le 1$.
+\end{proof}
+
+\begin{remark}
+Combining Theorem~\ref{thm:main} with Pendyala's lower bound \cite{Pendyala2026}, the extremal shortest path length now satisfies
+\[
+c\sqrt{\log n} \le S(n) \le (1+o(1))\sqrt{n\log n}
+\]
+for all sufficiently large $n$. Determining the true order of growth of $S(n)$ within this narrowed window remains an intriguing open problem.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{Ahlfors1973}
+L.~V.~Ahlfors, \emph{Conformal Invariants: Topics in Geometric Function Theory}, McGraw--Hill, New York, 1973.
+
+\bibitem{ErdosProblems1120}
+T.~Bloom, \emph{Erd\H{o}s Problem \#1120}, \url{https://www.erdosproblems.com/1120}.
+
+\bibitem{Federer1969}
+H.~Federer, \emph{Geometric Measure Theory}, Grundlehren der mathematischen Wissenschaften, vol.~153, Springer-Verlag, New York, 1969.
+
+\bibitem{GarnettMarshall2005}
+J.~B.~Garnett and D.~E.~Marshall, \emph{Harmonic Measure}, New Mathematical Monographs, vol.~2, Cambridge University Press, Cambridge, 2005.
+
+\bibitem{Hayman1974}
+W.~K.~Hayman, \emph{Research Problems in Function Theory}, Athlone Press, London, 1967; new problems in \emph{Symposium on Complex Analysis, Canterbury, 1973}, London Math.\ Soc.\ Lecture Note Ser., vol.~12, Cambridge Univ.\ Press, 1974, pp.~155--180.
+
+\bibitem{HaymanLingham2019}
+W.~K.~Hayman and E.~F.~Lingham, \emph{Research Problems in Function Theory: Fiftieth Anniversary Edition}, Problem Books in Mathematics, Springer, Cham, 2019.
+
+\bibitem{Pendyala2026}
+V.~S.~Pendyala, \emph{Shortest paths in polynomial lemniscate sublevel sets and a problem of Erd\H{o}s}, arXiv:2606.19178, June 2026.
+
+\end{thebibliography}
+
+\end{document}
